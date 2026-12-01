@@ -1,119 +1,140 @@
-# UmrahBISA
+<div align="center">
 
-Website company profile UmrahBISA berbasis PHP dan MySQL. Proyek ini menyediakan informasi paket umrah, artikel, daftar agen, galeri, serta panel admin untuk mengelola paket dan artikel.
+# 🕋 UmrahBISA - Web Company Profile & Management System
 
-## Fitur
+[![PHP Version](https://img.shields.io/badge/PHP-8.0%2B-blue.svg)](https://php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-MariaDB-orange.svg)](https://www.mysql.com/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-purple.svg)](https://getbootstrap.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-- Halaman beranda
-- Informasi paket umrah dari database
-- Artikel umrah dari database
-- Halaman About, Galeri, dan Daftar Agen
-- Pencarian global melalui navbar
-- Panel admin untuk tambah, edit, dan hapus paket/artikel
-- Upload gambar paket dan artikel
-- Tampilan responsif dengan Bootstrap 5
-- Tombol kontak WhatsApp
+*Platform web company profile dan manajemen travel umrah yang dibangun dengan arsitektur modular, aman, dan responsif.*
 
-## Teknologi
+</div>
 
-- PHP 8+
-- MySQL / MariaDB
-- HTML5, CSS3, JavaScript
-- Bootstrap 5
-- MAMP untuk server lokal
+---
 
-## Struktur Folder
+## 📖 Daftar Isi
+- [Tentang Proyek](#-tentang-proyek)
+- [Arsitektur & Teknologi](#-arsitektur--teknologi)
+- [Struktur Direktori](#-struktur-direktori)
+- [Fitur Utama](#-fitur-utama)
+- [Panduan Instalasi (Lokal)](#-panduan-instalasi-lokal)
+- [Konfigurasi Database](#-konfigurasi-database)
+- [Keamanan & Praktik Terbaik](#-keamanan--praktik-terbaik)
+- [Troubleshooting](#-troubleshooting)
+- [Kontributor](#-kontributor)
+
+---
+
+## 🚀 Tentang Proyek
+
+**UmrahBISA** adalah solusi web komprehensif yang dirancang khusus untuk agen travel umrah. Sistem ini tidak hanya berfungsi sebagai *company profile* yang elegan bagi calon jemaah, tetapi juga dilengkapi dengan **Panel Admin** yang intuitif untuk mengelola konten dinamis seperti paket perjalanan, artikel edukasi, galeri dokumentasi, hingga informasi jaringan agen resmi secara *real-time*.
+
+---
+
+## 🛠 Arsitektur & Teknologi
+
+Proyek ini dikembangkan menggunakan teknologi standar industri tanpa *framework* berat (Vanilla PHP dengan pendekatan OOP/Procedural bersih) untuk performa yang optimal dan ringan.
+
+* **Backend:** PHP 8+ (PDO for secure database abstraction)
+* **Database:** MySQL / MariaDB (charset `utf8mb4`)
+* **Frontend Framework:** Bootstrap 5, HTML5, CSS3
+* **Interactive Scripting:** Vanilla JavaScript (ES6+)
+* **Local Server Environment:** MAMP / XAMPP / Laragon
+
+---
+
+## 📂 Struktur Direktori
 
 ```text
 FinalProject/
-├── admin/                              # Area khusus administrator
-│   ├── index.php                       # CRUD paket dan artikel
-│   ├── login.php                       # Login atau pembuatan admin pertama
-│   └── logout.php                      # Mengakhiri sesi admin
+├── admin/                              # Modul Administrator (Protected Area)
+│   ├── index.php                       # Dashboard CRUD (Paket & Artikel)
+│   ├── login.php                       # Autentikasi & Auto-Bootstrap Admin Pertama
+│   └── logout.php                      # Sesi Penghancur / Logout
 │
-├── assets/                             # Aset bawaan website
+├── assets/                             # Sumber Daya Global (Images, Favicon)
 │   └── img/
-│       ├── LogoUmrahBisa.png           # Logo utama website
-│       ├── favicon.png                 # Ikon tab browser
-│       ├── hero-image.jpg              # Gambar hero beranda
-│       └── ...                         # Gambar pendukung lainnya
+│       ├── LogoUmrahBisa.png
+│       ├── hero-image.jpg
+│       └── ...
 │
-├── css/                                # Seluruh stylesheet website
-│   ├── base.css                        # Warna, font, navbar, footer, tombol, pencarian
-│   ├── main.css                        # Style khusus halaman beranda
-│   ├── about.css                       # Style khusus halaman About
-│   ├── artikel.css                     # Style kartu dan detail artikel
-│   ├── paket-umrah.css                 # Style halaman paket umrah
-│   ├── galeri.css                      # Style grid galeri dan lightbox
-│   ├── daftar-agen.css                 # Style halaman daftar agen
-│   └── admin.css                       # Style khusus panel admin
+├── css/                                # Modular Stylesheets
+│   ├── base.css                        # Variabel Global, Navbar, Footer, Tombol
+│   ├── main.css                        # Styling Beranda (Home)
+│   ├── about.css                       # Styling Profil & Legalitas
+│   ├── artikel.css                     # Styling Kartu & Halaman Detail Artikel
+│   ├── paket-umrah.css                 # Styling Katalog Paket Umrah
+│   ├── galeri.css                      # Grid & Lightbox Galeri
+│   ├── daftar-agen.css                 # Direktori Agen & Kontak
+│   └── admin.css                       # Styling Panel Admin Dashboard
 │
-├── js/                                 # JavaScript sisi browser
-│   ├── app.js                          # Pencarian/filter daftar agen
-│   └── galeri.js                       # Filter kategori dan lightbox galeri
+├── js/                                 # Logika Sisi Klien (Frontend Scripts)
+│   ├── app.js                          # Filter & Pencarian Daftar Agen
+│   └── galeri.js                       # Filter Kategori & Lightbox Interaktif
 │
-├── pages/                              # Halaman publik selain beranda
-│   ├── about.html                      # Profil perusahaan, legalitas, dan kontak
-│   ├── artikel.php                     # Daftar artikel dari database
-│   ├── artikel-detail.php              # Detail artikel berdasarkan ID
-│   ├── paket-umrah.php                 # Daftar paket aktif dari database
-│   ├── daftar-agen.html                # Daftar agen dan kontak WhatsApp
-│   ├── galeri.html                     # Dokumentasi kegiatan umrah
-│   └── search.php                      # Hasil pencarian global website
+├── pages/                              # Halaman Publik (Sub-direktori)
+│   ├── about.html                      # Profil Perusahaan & Kontak
+│   ├── artikel.php                     # Feed Artikel Dinamis
+│   ├── artikel-detail.php              # Halaman Baca Artikel Berdasarkan ID
+│   ├── paket-umrah.php                 # Katalog Paket Umrah Aktif
+│   ├── daftar-agen.html                # Direktori Kontak Agen & Integrasi WhatsApp
+│   ├── galeri.html                     # Dokumentasi Galeri Jemaah
+│   └── search.php                      # Mesin Pencari Global Website
 │
-├── uploads/                            # File gambar hasil upload admin
-│   ├── .htaccess                       # Mencegah eksekusi file PHP di uploads
-│   └── [nama-file-acak].jpg|png|webp   # Gambar paket dan artikel
+├── uploads/                            # Direktori Unggahan Media (Gambar Paket/Artikel)
+│   └── .htaccess                       # Security Rule: Blokir Eksekusi Script PHP
 │
-├── .gitignore                          # Daftar file/folder yang tidak di-push ke Git
-├── config.php                          # Koneksi database dan fungsi PHP bersama
-├── database-hosting.sql                # Struktur tabel dan data awal database
-└── index.php                           # Beranda; paket dan artikel unggulan
+├── .gitignore                          # Daftar pengecualian kontrol versi
+├── config.php                          # Konfigurasi Koneksi PDO & Fungsi Global
+├── database-hosting.sql                # Skema Database & Data Dummy Awal
+└── index.php                           # Landing Page Utama (Highlight Paket & Artikel)
 ```
 
-## Menjalankan di Localhost dengan MAMP
+---
 
-### 1. Letakkan proyek di folder MAMP
+## 🌟 Fitur Utama
 
-Salin folder proyek ke:
+### 👤 Sisi Publik (Jemaah / Pengunjung)
+* **Katalog Paket Umrah:** Menampilkan pilihan paket (Reguler/Plus) lengkap dengan fasilitas, harga, dan tombol aksi langsung ke WhatsApp.
+* **Pusat Artikel & Edukasi:** Panduan manasik, tips perjalanan, dan berita seputar umrah.
+* **Galeri Dokumentasi:** Foto kegiatan keberangkatan dan kepulangan jemaah dengan fitur filter kategori dan *lightbox*.
+* **Direktori Agen Resmi:** Daftar agen di berbagai kota untuk memudahkan calon jemaah berkonsultasi secara langsung.
+* **Pencarian Global (*Global Search*):** Mencari konten secara instan ke seluruh database (paket, artikel, halaman informasi, dan FAQ).
 
-```text
-/Applications/MAMP/htdocs/FinalProject
+### 🛠 Sisi Administrator (Dashboard)
+* **Manajemen Paket Umrah:** Tambah, edit, ubah status aktif/non-aktif, dan hapus paket beserta gambar.
+* **Manajemen Artikel:** Publikasi artikel baru, sunting konten, dan hapus artikel usang.
+* **Keamanan Akses:** Sistem login berbasis *password hashing* (`password_hash` & `password_verify`) untuk melindungi panel admin.
+
+---
+
+## ⚙️ Panduan Instalasi (Lokal)
+
+Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal Anda menggunakan **MAMP**:
+
+### 1. Kloning atau Salin Proyek
+Pindahkan folder proyek Anda ke direktori *document root* MAMP:
+```bash
+# Contoh untuk macOS (MAMP)
+cp -r FinalProject /Applications/MAMP/htdocs/FinalProject
 ```
 
-Pastikan struktur foldernya seperti ini:
+### 2. Nyalakan Server Lokal
+* Buka aplikasi **MAMP**.
+* Klik tombol **Start Servers**. Pastikan indikator **Apache** dan **MySQL** menyala hijau.
 
-```text
-/Applications/MAMP/htdocs/FinalProject/index.php
-```
+### 3. Konfigurasi Database
+1. Buka browser dan akses phpMyAdmin:
+   `http://localhost:8888/phpMyAdmin/`
+2. Buat database baru dengan nama:
+   ```sql
+   CREATE DATABASE umrahbisa_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+3. Pilih database `umrahbisa_db`, pilih tab **Import**, lalu unggah file `database-hosting.sql` yang ada di root direktori proyek.
 
-### 2. Jalankan MAMP
-
-Buka aplikasi MAMP, lalu klik tombol **Start**. Pastikan Apache dan MySQL sudah berjalan.
-
-### 3. Buat dan impor database
-
-Buka phpMyAdmin:
-
-```text
-http://localhost:8888/phpMyAdmin/
-```
-
-Buat database baru dengan nama:
-
-```text
-umrahbisa_db
-```
-
-Pilih database tersebut, buka menu **Import**, lalu pilih file:
-
-```text
-database-hosting.sql
-```
-
-### 4. Atur koneksi database
-
-Buka file `config.php`, lalu gunakan konfigurasi MAMP berikut:
+### 4. Sesuaikan Konfigurasi Koneksi
+Buka file `config.php` di root folder, pastikan kredensial database sesuai dengan server lokal Anda (port default MAMP: `8889` untuk MySQL):
 
 ```php
 <?php
@@ -127,48 +148,39 @@ $pdo = new PDO(
     ]
 );
 
-const WA = '628159888154';
+const WA = '628159888154'; // Nomor WhatsApp Admin Utama
 ```
 
-> Port bawaan MAMP umumnya: web `8888` dan MySQL `8889`.
+### 5. Jalankan Aplikasi
+* Halaman Utama (Frontend): `http://localhost:8888/FinalProject/`
+* Panel Admin (Backend): `http://localhost:8888/FinalProject/admin/login.php`
+  *(Catatan: Jika belum ada akun admin di database, sistem akan mengarahkan Anda untuk membuat akun admin pertama saat pertama kali membuka halaman login).*
 
-### 5. Buka website
+---
 
-Halaman utama:
+## 🔒 Keamanan & Praktik Terbaik
 
-```text
-http://localhost:8888/FinalProject/
-```
+1. **Prepared Statements (PDO):** Seluruh query database menggunakan parameter binding untuk mencegah celah *SQL Injection*.
+2. **Password Hashing:** Kata sandi admin disimpan menggunakan algoritma enkripsi modern (`Bcrypt` via PHP `password_hash`).
+3. **Upload Sanitization & Restriction:** Folder `uploads/` dilengkapi file `.htaccess` khusus untuk mencegah peretas mengunggah dan mengeksekusi *webshell* berbasis PHP.
+4. **Environment Separation:** Pastikan untuk tidak mengunggah file `config.php` asli yang berisi kredensial sensitif saat melakukan *deployment* ke server produksi (gunakan file `.env` atau *sample config*).
 
-Panel admin:
+---
 
-```text
-http://localhost:8888/FinalProject/admin/login.php
-```
+## 🐛 Troubleshooting
 
-Saat pertama kali membuka halaman admin dan belum ada akun, buat akun admin pertama melalui halaman login.
+* **Error Koneksi Database (`SQLSTATE[HY000] [2002] Connection refused`)**: 
+  Pastikan layanan MySQL di MAMP sudah aktif, dan perhatikan kembali nomor port database Anda (apakah `3306` atau port khusus MAMP `8889`).
+* **Gambar Upload Gagal Ditampilkan**: 
+  Pastikan folder `uploads/` memiliki izin (*permission*) tulis yang benar (`chmod 755` atau `777` di lingkungan server lokal jika diperlukan).
 
-## Fitur Pencarian
+---
 
-Kolom pencarian tersedia di navbar seluruh halaman publik.
+## 👨‍💻 Kontributor
 
-Pencarian dapat menemukan:
+Dikembangkan sebagai proyek profesional **UmrahBISA**. 
 
-- Paket umrah aktif
-- Artikel yang telah diterbitkan
-- Informasi About
-- Daftar agen
-- Galeri
-- Beranda, FAQ, dan kontak
-
-Halaman hasil pencarian berada di `pages/search.php`.
-
-## Catatan Keamanan
-
-- Jangan mengunggah `config.php` ke repository publik jika sudah berisi kredensial database produksi.
-- Simpan `.htaccess` pada folder `uploads/` agar file PHP tidak dapat dijalankan dari folder upload.
-- Ganti nomor WhatsApp pada `config.php` bila diperlukan.
-
-## Author
-
-Dibuat sebagai proyek website UmrahBISA.
+---
+<div align="center">
+  <sub>Dibuat dengan ❤️ untuk kemudahan perjalanan ibadah jemaah.</sub>
+</div>
