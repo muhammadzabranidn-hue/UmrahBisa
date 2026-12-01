@@ -304,7 +304,7 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
                     <p class="contact-desc">
                         Konsultasikan paket dan jadwal keberangkatan Anda. Tim kami siap membantu.
                     </p>
-                    <a href="https://wa.me/62XXXXXXXXXX" class="btn btn-umrah btn-lg-custom" target="_blank" rel="noopener">
+                    <a href="https://wa.me/628159888154" class="btn btn-umrah btn-lg-custom" target="_blank" rel="noopener">
                         Chat WhatsApp Sekarang
                     </a>
                 </div>
