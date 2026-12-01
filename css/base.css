@@ -75,6 +75,57 @@ section[id] {
     color: var(--green-brand);
 }
 
+/* ---------- Pencarian website ---------- */
+.site-search,
+.search-page-form {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.site-search input,
+.search-page-form input {
+    min-width: 0;
+    border: 1px solid #d8d5ca;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--text-dark);
+    padding: .55rem .85rem;
+}
+
+.site-search input { width: 10.5rem; }
+
+.site-search button {
+    border: 0;
+    border-radius: 999px;
+    background: var(--green-dark);
+    color: #fff;
+    font-weight: 600;
+    padding: .55rem .85rem;
+}
+
+.search-page-form input { flex: 1; padding: .8rem 1rem; }
+
+.search-result {
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .06);
+    margin-top: 1rem;
+    padding: 1.5rem;
+}
+
+.search-result h2 a { color: var(--green-dark); text-decoration: none; }
+.search-result h2 a:hover { color: var(--green-brand); text-decoration: underline; }
+
+@media (max-width: 991.98px) {
+    .site-search { margin: .75rem 0; }
+    .site-search input { width: 100%; }
+}
+
+@media (max-width: 575.98px) {
+    .search-page-form { align-items: stretch; flex-direction: column; }
+}
+
 /* ---------- Komponen umum ---------- */
 .btn-umrah {
     background-color: var(--green-brand);

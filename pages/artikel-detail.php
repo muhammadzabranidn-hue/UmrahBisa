@@ -47,6 +47,12 @@ if (!$a) http_response_code(404);
                 <li class="nav-item"><a class="nav-link" href="../index.php#contact">Contact</a></li>
             </ul>
 
+            <form class="site-search" action="search.php" method="get" role="search">
+                <label class="visually-hidden" for="site-search">Cari di website</label>
+                <input id="site-search" name="q" type="search" placeholder="Cari" required>
+                <button type="submit">Cari</button>
+            </form>
+
             <a href="https://wa.me/628159888154" class="btn btn-wa rounded-pill px-4" target="_blank" rel="noopener">
                 Chat WhatsApp
             </a>
