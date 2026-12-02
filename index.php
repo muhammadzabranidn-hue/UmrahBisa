@@ -51,6 +51,7 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
                 <li class="nav-item"><a class="nav-link" href="pages/about.html">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="pages/paket-umrah.php">Paket Umrah</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/haji-khusus.html">Haji Khusus</a></li>
                 <li class="nav-item"><a class="nav-link" href="pages/artikel.php">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="pages/daftar-agen.html">Daftar Agen</a></li>
                 <li class="nav-item"><a class="nav-link" href="pages/galeri.php">Galeri</a></li>

@@ -46,6 +46,7 @@ $foto = $pdo->query('SELECT judul, gambar FROM galeri ORDER BY id DESC')->fetchA
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
                 <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="paket-umrah.php">Paket Umrah</a></li>
+                <li class="nav-item"><a class="nav-link" href="haji-khusus.html">Haji Khusus</a></li>
                 <li class="nav-item"><a class="nav-link" href="artikel.php">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="daftar-agen.html">Daftar Agen</a></li>
                 <li class="nav-item"><a class="nav-link active" aria-current="page" href="galeri.php">Galeri</a></li>
