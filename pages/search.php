@@ -25,6 +25,7 @@ if ($q !== '') {
 
     $halaman = [
         ['Tentang UmrahBISA', 'about.html', 'about.html'],
+        ['Haji Khusus', 'haji-khusus.html', 'haji-khusus.html'],
         ['Daftar Agen', 'daftar-agen.html', 'daftar-agen.html'],
         ['Galeri Kegiatan', 'galeri.php', 'galeri.php'],
         ['Beranda, FAQ, dan Kontak', '../index.php', '../index.php'],
@@ -71,6 +72,7 @@ function cuplikan($teks, $q) {
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
                 <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="paket-umrah.php">Paket Umrah</a></li>
+                <li class="nav-item"><a class="nav-link" href="haji-khusus.html">Haji Khusus</a></li>
                 <li class="nav-item"><a class="nav-link" href="artikel.php">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="daftar-agen.html">Daftar Agen</a></li>
                 <li class="nav-item"><a class="nav-link" href="galeri.php">Galeri</a></li>
