@@ -26,7 +26,7 @@ if ($q !== '') {
     $halaman = [
         ['Tentang UmrahBISA', 'about.html', 'about.html'],
         ['Daftar Agen', 'daftar-agen.html', 'daftar-agen.html'],
-        ['Galeri Kegiatan', 'galeri.html', 'galeri.html'],
+        ['Galeri Kegiatan', 'galeri.php', 'galeri.php'],
         ['Beranda, FAQ, dan Kontak', '../index.php', '../index.php'],
     ];
     foreach ($halaman as [$judul, $file, $url]) {
@@ -73,7 +73,7 @@ function cuplikan($teks, $q) {
                 <li class="nav-item"><a class="nav-link" href="paket-umrah.php">Paket Umrah</a></li>
                 <li class="nav-item"><a class="nav-link" href="artikel.php">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="daftar-agen.html">Daftar Agen</a></li>
-                <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+                <li class="nav-item"><a class="nav-link" href="galeri.php">Galeri</a></li>
             </ul>
             <form class="site-search" action="search.php" method="get" role="search">
                 <label class="visually-hidden" for="site-search">Cari di website</label>
