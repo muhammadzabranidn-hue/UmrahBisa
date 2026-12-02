@@ -42,9 +42,7 @@ if (!$a) http_response_code(404);
                 <li class="nav-item"><a class="nav-link" href="paket-umrah.php">Paket Umrah</a></li>
                 <li class="nav-item"><a class="nav-link active" aria-current="page" href="artikel.php">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="daftar-agen.html">Daftar Agen</a></li>
-                <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
-                <li class="nav-item"><a class="nav-link" href="../index.php#faq">FAQ</a></li>
-                <li class="nav-item"><a class="nav-link" href="../index.php#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="galeri.php">Galeri</a></li>
             </ul>
 
             <form class="site-search" action="search.php" method="get" role="search">
