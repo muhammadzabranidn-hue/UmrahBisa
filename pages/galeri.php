@@ -1,4 +1,7 @@
-<!DOCTYPE html>
+<?php
+require __DIR__ . '/../config.php';
+$foto = $pdo->query('SELECT judul, gambar FROM galeri ORDER BY id DESC')->fetchAll();
+?><!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -43,10 +46,9 @@
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
                 <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                 <li class="nav-item"><a class="nav-link" href="paket-umrah.php">Paket Umrah</a></li>
+                <li class="nav-item"><a class="nav-link" href="artikel.php">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="daftar-agen.html">Daftar Agen</a></li>
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="galeri.html">Galeri</a></li>
-                <li class="nav-item"><a class="nav-link" href="../index.php#faq">FAQ</a></li>
-                <li class="nav-item"><a class="nav-link" href="../index.php#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="galeri.php">Galeri</a></li>
             </ul>
 
             <form class="site-search" action="search.php" method="get" role="search">
@@ -108,6 +110,18 @@
 <section class="section pt-0" id="galeri">
     <div class="container">
 
+<?php if ($foto): ?>
+        <div class="galeri-grid" id="galeriGrid">
+<?php foreach ($foto as $f): $u = preg_match('~^https?://~', $f['gambar']) ? $f['gambar'] : '../uploads/' . $f['gambar']; ?>
+            <figure class="galeri-item">
+                <button type="button" class="galeri-link" data-full="<?= e($u) ?>" data-caption="<?= e($f['judul']) ?>" aria-label="Perbesar foto: <?= e($f['judul']) ?>">
+                    <img src="<?= e($u) ?>" alt="<?= e($f['judul']) ?>" loading="lazy">
+                    <figcaption><?= e($f['judul']) ?></figcaption>
+                </button>
+            </figure>
+<?php endforeach; ?>
+        </div>
+<?php else: /* Belum ada foto di database: tampilkan foto lama (statis) */ ?>
         <div class="package-filter" role="group" aria-label="Filter kategori foto">
             <button type="button" class="filter-btn active" data-filter="all">Semua</button>
             <button type="button" class="filter-btn" data-filter="keberangkatan">Keberangkatan</button>
@@ -240,6 +254,7 @@
         </button>
     </figure>
 </div>
+<?php endif; ?>
 
 </div>
 </section>
