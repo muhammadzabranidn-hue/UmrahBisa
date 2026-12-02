@@ -53,9 +53,7 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
                 <li class="nav-item"><a class="nav-link" href="pages/paket-umrah.php">Paket Umrah</a></li>
                 <li class="nav-item"><a class="nav-link" href="pages/artikel.php">Artikel</a></li>
                 <li class="nav-item"><a class="nav-link" href="pages/daftar-agen.html">Daftar Agen</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/galeri.html">Galeri</a></li>
-                <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/galeri.php">Galeri</a></li>
             </ul>
 
             <form class="site-search" action="pages/search.php" method="get" role="search">
@@ -176,6 +174,7 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
             </div>
             <?php endforeach; ?>
         </div>
+         <div class="text-center mt-5"><a href="pages/paket-umrah.php" class="btn btn-umrah">Lihat semua paket umrah</a></div>
     </div>
 </section>
 
