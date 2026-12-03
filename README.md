@@ -219,4 +219,6 @@ Pencarian global terintegrasi pada *navbar* seluruh halaman publik dengan mencak
 
 ---
 
-Dibuat dengan ❤️ untuk **UmrahBISA** — Semua BISA Umrah.
+<div align="center">
+  <sub>Dibuat dengan ❤️ untuk kemudahan perjalanan ibadah jemaah.</sub>
+</div>
