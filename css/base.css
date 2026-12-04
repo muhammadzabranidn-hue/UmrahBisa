@@ -117,6 +117,11 @@ section[id] {
 .search-result h2 a { color: var(--green-dark); text-decoration: none; }
 .search-result h2 a:hover { color: var(--green-brand); text-decoration: underline; }
 
+/* Desktop: beri jarak antara kotak pencarian dan tombol Chat WhatsApp */
+@media (min-width: 992px) {
+    .site-search { margin-right: 1rem; }
+}
+
 @media (max-width: 991.98px) {
     .site-search { margin: .75rem 0; }
     .site-search input { width: 100%; }

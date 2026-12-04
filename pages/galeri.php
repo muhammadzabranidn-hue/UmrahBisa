@@ -72,7 +72,7 @@ $foto = $pdo->query('SELECT judul, gambar FROM galeri ORDER BY id DESC')->fetchA
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb page-breadcrumb">
-                <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Galeri</li>
             </ol>
         </nav>
@@ -111,7 +111,9 @@ $foto = $pdo->query('SELECT judul, gambar FROM galeri ORDER BY id DESC')->fetchA
 <section class="section pt-0" id="galeri">
     <div class="container">
 
-<?php if ($foto): ?>
+<?php if (!$foto): ?>
+        <p class="text-center text-muted py-5">Belum ada foto di galeri.</p>
+<?php endif; ?>
         <div class="galeri-grid" id="galeriGrid">
 <?php foreach ($foto as $f): $u = preg_match('~^https?://~', $f['gambar']) ? $f['gambar'] : '../uploads/' . $f['gambar']; ?>
             <figure class="galeri-item">
@@ -122,140 +124,6 @@ $foto = $pdo->query('SELECT judul, gambar FROM galeri ORDER BY id DESC')->fetchA
             </figure>
 <?php endforeach; ?>
         </div>
-<?php else: /* Belum ada foto di database: tampilkan foto lama (statis) */ ?>
-        <div class="package-filter" role="group" aria-label="Filter kategori foto">
-            <button type="button" class="filter-btn active" data-filter="all">Semua</button>
-            <button type="button" class="filter-btn" data-filter="keberangkatan">Keberangkatan</button>
-            <button type="button" class="filter-btn" data-filter="ziarah">Tempat Bersejarah</button>
-            <button type="button" class="filter-btn" data-filter="pelatihan">Kajian &amp; Pelatihan</button>
-            <button type="button" class="filter-btn" data-filter="plus">Umrah Plus</button>
-        </div>
-
-        <!-- Foto sementara diambil dari umrahbisa.com. Untuk produksi, unduh ke assets/img/galeri/ lalu ganti src dan data-full. -->
-<div class="galeri-grid" id="galeriGrid">
-    <figure class="galeri-item" data-category="keberangkatan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-31-2-1024x768.jpg" data-caption="Keberangkatan" aria-label="Perbesar foto: Keberangkatan">
-            <img src="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-31-2-1024x768.jpg" alt="Keberangkatan" loading="lazy">
-            <figcaption>Keberangkatan</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="keberangkatan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-31-3-1024x768.jpg" data-caption="Keberangkatan" aria-label="Perbesar foto: Keberangkatan">
-            <img src="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-31-3-1024x768.jpg" alt="Keberangkatan" loading="lazy">
-            <figcaption>Keberangkatan</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="ziarah">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-31-4-1024x577.jpg" data-caption="Jabal Nur" aria-label="Perbesar foto: Jabal Nur">
-            <img src="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-31-4-1024x577.jpg" alt="Jabal Nur" loading="lazy">
-            <figcaption>Jabal Nur</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="ziarah">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-31-1024x577.jpg" data-caption="Jabal Nur" aria-label="Perbesar foto: Jabal Nur">
-            <img src="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-31-1024x577.jpg" alt="Jabal Nur" loading="lazy">
-            <figcaption>Jabal Nur</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="ziarah">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-32-1024x577.jpg" data-caption="Museum Wahyu" aria-label="Perbesar foto: Museum Wahyu">
-            <img src="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-24-32-1024x577.jpg" alt="Museum Wahyu" loading="lazy">
-            <figcaption>Museum Wahyu</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="keberangkatan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-31-16-1024x768.jpg" data-caption="Keberangkatan" aria-label="Perbesar foto: Keberangkatan">
-            <img src="https://umrahbisa.com/wp-content/uploads/2024/05/photo_2024-05-15_08-31-16-1024x768.jpg" alt="Keberangkatan" loading="lazy">
-            <figcaption>Keberangkatan</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="keberangkatan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/452917109_10234212568518427_2443037613172361962_n-1024x768.jpg" data-caption="Keberangkatan" aria-label="Perbesar foto: Keberangkatan">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/452917109_10234212568518427_2443037613172361962_n-1024x768.jpg" alt="Keberangkatan" loading="lazy">
-            <figcaption>Keberangkatan</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="pelatihan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/453536782_10234267061640721_2979190730231692996_n-1024x768.jpg" data-caption="Kajian di Pelataran Nabawi" aria-label="Perbesar foto: Kajian di Pelataran Nabawi">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/453536782_10234267061640721_2979190730231692996_n-1024x768.jpg" alt="Kajian di Pelataran Nabawi" loading="lazy">
-            <figcaption>Kajian di Pelataran Nabawi</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="ziarah">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/454938801_10234422331722376_3820133127477187806_n-1024x768.jpg" data-caption="Masjid Ibnu Abbas Thaif" aria-label="Perbesar foto: Masjid Ibnu Abbas Thaif">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/454938801_10234422331722376_3820133127477187806_n-1024x768.jpg" alt="Masjid Ibnu Abbas Thaif" loading="lazy">
-            <figcaption>Masjid Ibnu Abbas Thaif</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="ziarah">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/460241751_10234864595378691_1426897041241797453_n-1024x768.jpg" data-caption="Masjid Quba" aria-label="Perbesar foto: Masjid Quba">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/460241751_10234864595378691_1426897041241797453_n-1024x768.jpg" alt="Masjid Quba" loading="lazy">
-            <figcaption>Masjid Quba</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="ziarah">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/465011944_10235401358397431_1897052225177370659_n-1024x768.jpg" data-caption="Jabal Tsur" aria-label="Perbesar foto: Jabal Tsur">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/465011944_10235401358397431_1897052225177370659_n-1024x768.jpg" alt="Jabal Tsur" loading="lazy">
-            <figcaption>Jabal Tsur</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="ziarah">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/464914170_10235401361917519_5649072721520965871_n-1024x768.jpg" data-caption="Jabal Rahmah" aria-label="Perbesar foto: Jabal Rahmah">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/464914170_10235401361917519_5649072721520965871_n-1024x768.jpg" alt="Jabal Rahmah" loading="lazy">
-            <figcaption>Jabal Rahmah</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="keberangkatan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/468939353_10236432574577191_1450811296598192823_n-1024x768.jpg" data-caption="Keberangkatan" aria-label="Perbesar foto: Keberangkatan">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/468939353_10236432574577191_1450811296598192823_n-1024x768.jpg" alt="Keberangkatan" loading="lazy">
-            <figcaption>Keberangkatan</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="keberangkatan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/471260418_10236562738511208_7637513600829480350_n-1024x576.jpg" data-caption="Keberangkatan" aria-label="Perbesar foto: Keberangkatan">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/471260418_10236562738511208_7637513600829480350_n-1024x576.jpg" alt="Keberangkatan" loading="lazy">
-            <figcaption>Keberangkatan</figcaption>
-        </button>
-    </figure>
-
-    <figure class="galeri-item" data-category="keberangkatan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/471569145_10236562739151224_4078821633438319527_n-1024x768.jpg" data-caption="Keberangkatan" aria-label="Perbesar foto: Keberangkatan">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/471569145_10236562739151224_4078821633438319527_n-1024x768.jpg" alt="Keberangkatan" loading="lazy">
-            <figcaption>Keberangkatan</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="pelatihan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/471850990_10236610301020241_7827951579009081381_n-1024x576.jpg" data-caption="Pelatihan Tour Leader" aria-label="Perbesar foto: Pelatihan Tour Leader">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/471850990_10236610301020241_7827951579009081381_n-1024x576.jpg" alt="Pelatihan Tour Leader" loading="lazy">
-            <figcaption>Pelatihan Tour Leader</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="pelatihan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/471997625_10236610301700258_566199699658075276_n-1024x576.jpg" data-caption="Pelatihan Tour Leader" aria-label="Perbesar foto: Pelatihan Tour Leader">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/471997625_10236610301700258_566199699658075276_n-1024x576.jpg" alt="Pelatihan Tour Leader" loading="lazy">
-            <figcaption>Pelatihan Tour Leader</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="keberangkatan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/471949537_10236616621498249_1118311480147409404_n-1024x576.jpg" data-caption="Keberangkatan" aria-label="Perbesar foto: Keberangkatan">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/471949537_10236616621498249_1118311480147409404_n-1024x576.jpg" alt="Keberangkatan" loading="lazy">
-            <figcaption>Keberangkatan</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="keberangkatan">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/471987166_10236616622178266_6222530666108753083_n-1024x768.jpg" data-caption="Keberangkatan" aria-label="Perbesar foto: Keberangkatan">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/471987166_10236616622178266_6222530666108753083_n-1024x768.jpg" alt="Keberangkatan" loading="lazy">
-            <figcaption>Keberangkatan</figcaption>
-        </button>
-    </figure>
-    <figure class="galeri-item" data-category="plus">
-        <button type="button" class="galeri-link" data-full="https://umrahbisa.com/wp-content/uploads/2025/01/425432904_10233139289847131_2098466153047825378_n-1024x765.jpg" data-caption="Umrah Plus Turki" aria-label="Perbesar foto: Umrah Plus Turki">
-            <img src="https://umrahbisa.com/wp-content/uploads/2025/01/425432904_10233139289847131_2098466153047825378_n-1024x765.jpg" alt="Umrah Plus Turki" loading="lazy">
-            <figcaption>Umrah Plus Turki</figcaption>
-        </button>
-    </figure>
-</div>
-<?php endif; ?>
 
 </div>
 </section>
