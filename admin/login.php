@@ -9,11 +9,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($u === '' || strlen($p) < 8) $err = 'Username wajib diisi dan password minimal 8 karakter.';
         else {
             $pdo->prepare('INSERT INTO admin(username,password) VALUES(?,?)')->execute([$u, password_hash($p, PASSWORD_DEFAULT)]);
-            session_regenerate_id(true); $_SESSION['admin'] = 1; header('Location: index.php'); exit;
+            session_regenerate_id(true); $_SESSION['admin'] = 1; header('Location: ./'); exit;
         }
     } else {
         $s = $pdo->prepare('SELECT * FROM admin WHERE username=?'); $s->execute([$u]); $a = $s->fetch();
-        if ($a && password_verify($p, $a['password'])) { session_regenerate_id(true); $_SESSION['admin'] = 1; header('Location: index.php'); exit; }
+        if ($a && password_verify($p, $a['password'])) { session_regenerate_id(true); $_SESSION['admin'] = 1; header('Location: ./'); exit; }
         $err = 'Username atau password salah.';
     }
 }
