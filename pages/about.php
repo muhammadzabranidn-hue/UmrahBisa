@@ -29,7 +29,7 @@
 <!-- ================= NAVBAR ================= -->
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
-        <a href="../index.php" class="navbar-brand fw-bold fs-4">
+        <a href="../" class="navbar-brand fw-bold fs-4">
             <img src="../assets/img/LogoUmrahBisa.png" alt="UmrahBISA - Semua BISA Umrah" id="logo">
         </a>
 
@@ -41,15 +41,15 @@
 
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
-                <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="paket-umrah.php">Paket Umrah</a></li>
-                <li class="nav-item"><a class="nav-link" href="haji-khusus.html">Haji Khusus</a></li>
-                <li class="nav-item"><a class="nav-link" href="artikel.php">Artikel</a></li>
-                <li class="nav-item"><a class="nav-link" href="daftar-agen.html">Daftar Agen</a></li>
-                <li class="nav-item"><a class="nav-link" href="galeri.php">Galeri</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="paket-umrah">Paket Umrah</a></li>
+                <li class="nav-item"><a class="nav-link" href="haji-khusus">Haji Khusus</a></li>
+                <li class="nav-item"><a class="nav-link" href="artikel">Artikel</a></li>
+                <li class="nav-item"><a class="nav-link" href="daftar-agen">Daftar Agen</a></li>
+                <li class="nav-item"><a class="nav-link" href="galeri">Galeri</a></li>
             </ul>
 
-            <form class="site-search" action="search.php" method="get" role="search">
+            <form class="site-search" action="search" method="get" role="search">
                 <label class="visually-hidden" for="site-search">Cari di website</label>
                 <input id="site-search" name="q" type="search" placeholder="Cari" required>
                 <button type="submit">Cari</button>
@@ -69,7 +69,7 @@
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb page-breadcrumb">
-                <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
+                <li class="breadcrumb-item"><a href="../">Home</a></li>
                 <li class="breadcrumb-item active" aria-current="page">About Us</li>
             </ol>
         </nav>
