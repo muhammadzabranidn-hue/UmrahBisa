@@ -1,7 +1,7 @@
 <?php
 session_start();
 require __DIR__ . '/../config.php';
-if (empty($_SESSION['admin'])) { header('Location: login.php'); exit; }
+if (empty($_SESSION['admin'])) { header('Location: login'); exit; }
 if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
 
 // Tabel dan field. Nama tabel/kolom hanya diambil dari daftar ini (aman dari SQL injection).
@@ -87,7 +87,7 @@ $aktif = $ST[0] ?? null;
 <header class="admin-bar py-3"><div class="container d-flex flex-wrap gap-4 align-items-center">
   <strong class="text-white me-auto">Panel Admin UmrahBISA</strong>
   <a href="?t=paket">Paket umrah</a><a href="?t=artikel">Artikel</a><a href="?t=galeri">Galeri</a>
-  <a href="../index.php" target="_blank">Lihat website</a><a href="logout.php">Keluar</a>
+  <a href="../" target="_blank">Lihat website</a><a href="logout">Keluar</a>
 </div></header>
 <main class="container py-4">
 <?php if (isset($_GET['ok'])): ?><div class="alert alert-success"><?= e($_GET['ok']) ?></div><?php endif; ?>
