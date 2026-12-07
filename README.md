@@ -1,224 +1,445 @@
-<div align="center">
+<div align = "center">
+  
+  # 🕋 UmrahBISA
 
-# 🕋 UmrahBISA
+**Company Profile Website & Content Management System (CMS)**  
+*Developed for PT. Alzam Mandiri Wisata*
 
-**Web Company Profile & Content Management System**  
-*Dikembangkan untuk PT. Alzam Mandiri Wisata*
-
-[![PHP Version](https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
-[![MySQL / MariaDB](https://img.shields.io/badge/Database-MySQL%20%2F%20MariaDB-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/Database-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black)]
 
 </div>
 
 ---
 
-## 📖 Daftar Isi
-- [Tentang Proyek](#-tentang-proyek)
-- [Fitur Utama](#-fitur-utama)
-- [Stack Teknologi](#-stack-teknologi)
-- [Struktur Direktori](#-struktur-direktori)
-- [Panduan Instalasi Lokal (MAMP)](#-panduan-instalasi-lokal-mamp)
-- [Pencarian Global](#-pencarian-global)
-- [Keamanan & Deployment](#-keamanan--deployment)
+## 📖 Table of Contents
+
+- [About the Project](#-about-the-project)
+- [Key Features](#-key-features)
+- [Technology Stack](#-technology-stack)
+- [Project Structure](#-project-structure)
+- [Database Structure](#-database-structure)
+- [Local Installation](#-local-installation)
+- [Admin Dashboard](#-admin-dashboard)
+- [Search Functionality](#-search-functionality)
+- [Security](#-security)
+- [Deployment](#-deployment)
 - [Troubleshooting](#-troubleshooting)
 
 ---
 
-## 🚀 Tentang Proyek
+## 🚀 About the Project
 
-**UmrahBISA** adalah solusi web komprehensif untuk agen travel umrah yang menyajikan informasi lengkap seputar paket umrah, program Haji Khusus, artikel edukasi, galeri kegiatan, hingga direktori agen resmi. Dilengkapi dengan **Panel Admin** berbasis PHP dan MySQL yang intuitif, platform ini memungkinkan pengelolaan konten digital (paket, artikel, dan galeri) secara dinamis, cepat, dan efisien.
-
----
-
-## 🌟 Fitur Utama
-
-### 👤 Sisi Publik (Pengunjung & Jemaah)
-* **Beranda Interaktif:** Menampilkan highlight paket unggulan dan artikel terbaru.
-* **Katalog Paket Umrah:** Informasi detail paket umrah aktif langsung dari database.
-* **Program Haji Khusus:** Halaman khusus berisi informasi program, fasilitas, persyaratan, dan pilihan paket.
-* **Pusat Artikel & Edukasi:** Artikel informatif dengan halaman baca detail berdasarkan ID.
-* **Galeri Dokumentasi:** Dokumentasi kegiatan lengkap dengan fitur *lightbox* (didukung *fallback* data statis).
-* **Direktori Agen Resmi:** Daftar lengkap agen beserta integrasi tombol kontak WhatsApp.
-* **Pencarian Global (*Global Search*):** Mesin pencari di *navbar* untuk menemukan paket aktif, artikel terbit, dan konten halaman publik secara instan.
-* **Desain Responsif:** Tampilan optimal di berbagai perangkat menggunakan Bootstrap 5 dan *custom CSS*.
-
-### 🛠 Sisi Administrator (Dashboard)
-* **Autentikasi Aman:** Sistem login dengan *password hashing* dan pembuatan akun admin pertama secara otomatis saat basis data kosong.
-* **Manajemen Konten (CRUD):** Kelola paket umrah, artikel, dan galeri dengan mudah.
-* **Manajemen Status:** Atur status publikasi (paket: `aktif`/`draft`, artikel: `terbit`/`draft`).
-* **Unggah Media Aman:** Mendukung format JPG, PNG, atau WebP hingga 2 MB.
-* **Proteksi Keamanan:** Dilengkapi pencegahan CSRF untuk setiap aksi perubahan data.
+**UmrahBISA** is a company profile website and content management system developed for **PT. Alzam Mandiri Wisata**.
+The platform provides information about Umrah packages, Hajj programs, travel articles, photo galleries, and official travel agents.
+Built with PHP Native and MySQL, UmrahBISA also includes an integrated administrator dashboard that allows authorized users to manage website content dynamically without manually editing the source code.
+The project focuses on providing accessible information, responsive user interfaces, and straightforward content management.
 
 ---
 
-## 🛠 Stack Teknologi
+## 🌟 Key Features
 
-* **Backend:** PHP 8+ dengan PDO (PHP Data Objects)
-* **Database:** MySQL / MariaDB
-* **Frontend:** HTML5, CSS3, Vanilla JavaScript, Bootstrap 5.3 (via CDN)
-* **Typography:** Google Fonts (Plus Jakarta Sans)
-* **Local Server:** MAMP / XAMPP / Laragon
+### 👤 Public Website
+
+- **Homepage:** Introduces UmrahBISA, highlights featured Umrah packages, and displays the latest articles.
+- **About Us:** Provides company information, business background, and legal documentation.
+- **Umrah Packages:** Displays available packages and their information, including prices, facilities, departure schedules, and other details.
+- **Hajj Special Program:** Provides information about Hajj programs, requirements, and available services.
+- **Article Management:** Displays published articles and individual article detail pages.
+- **Photo Gallery:** Displays travel documentation with category filtering and an interactive lightbox.
+- **Official Agent Directory:** Provides an agent directory with client-side search functionality.
+- **Global Search:** Allows visitors to search available Umrah packages, published articles, and website content.
+- **WhatsApp Integration:** Provides direct communication through WhatsApp links.
+- **Responsive Design:** Optimized layouts for desktop and mobile devices.
+
+### 🛠 Administrator Dashboard
+
+The administration panel provides content management capabilities through a dedicated interface.
+
+**1. Authentication**
+- Administrator login and logout.
+- Automatic initial administrator account creation when no admin account exists.
+- Password hashing using PHP `password_hash()`.
+- Password verification using `password_verify()`.
+
+**2. Umrah Package Management**
+- Create, read, update, and delete packages.
+- Manage package names, categories, prices, departure dates, hotels, airlines, and facilities.
+- Set package publication status (`aktif` / `draft`).
+- Mark selected packages as featured.
+
+**3. Article Management**
+- Create, read, update, and delete articles.
+- Manage article titles, categories, authors, publication dates, and content.
+- Set publication status (`terbit` / `draft`).
+- Upload article cover images.
+
+**4. Gallery Management**
+- Add, update, and delete gallery entries.
+- Manage gallery titles and photographs.
+- Display gallery content dynamically from the database.
+
+**5. Media Upload**
+- Supports JPG, PNG, and WebP image formats.
+- Maximum upload size of 2 MB.
+- Automatically generated filenames to avoid filename conflicts.
+- Supports external image URLs in the administrator interface.
 
 ---
 
-## 📂 Struktur Direktori
+## 🛠 Technology Stack
+
+| Category | Technology |
+|---|---|
+| Backend | PHP Native 8.0+ |
+| Database | MySQL |
+| Database Connection | PDO (PHP Data Objects) |
+| Frontend | HTML5, CSS3 |
+| Styling Framework | Bootstrap 5.3.3 |
+| Client-side Scripting | Vanilla JavaScript |
+| Typography | Google Fonts – Plus Jakarta Sans |
+| Icons & Images | Custom image assets |
+| Local Development | MAMP / XAMPP / Laragon |
+| Production Hosting | PHP & MySQL Hosting |
+
+---
+
+## 📂 Project Structure
 
 ```text
 FinalProject/
-├── admin/                               # Panel Administrasi (Protected)
-│   ├── index.php                        # Dashboard CRUD (Paket, Artikel, Galeri)
-│   ├── login.php                        # Autentikasi & Bootstrap Admin Pertama
-│   └── logout.php                       # Penghancur Sesi / Logout
+│
+├── admin/                         # Administrator dashboard
+│   ├── index.php                  # CMS and CRUD operations
+│   ├── login.php                  # Administrator authentication
+│   └── logout.php                 # Session logout
 │
 ├── assets/
-│   ├── bootstrap/                       # Salinan aset Bootstrap lokal
-│   └── img/
-│       ├── LogoUmrahBisa.png            # Logo utama
-│       ├── favicon.png                  # Ikon tab browser
-│       └── hero-image.jpg               # Gambar utama beranda
+│   ├── bootstrap/                 # Local Bootstrap assets
+│   │   ├── css/
+│   │   └── js/
+│   │
+│   └── img/                       # Website images and branding
+│       ├── LogoUmrahBisa.png
+│       ├── favicon.png
+│       ├── hero-image.jpg
+│       ├── haji-khusus.png
+│       ├── brosur-umrah-musim-baru-2027.png
+│       └── umrah-itikaf-akhir-ramadhan-by-hainan.webp
 │
-├── css/                                 # Modular Stylesheets
-│   ├── base.css                         # Gaya global, navbar, tombol, pencarian
-│   ├── main.css                         # Beranda
-│   ├── about.css                        # Halaman Tentang Perusahaan
-│   ├── artikel.css                      # Halaman Artikel & Detail
-│   ├── paket-umrah.css                  # Katalog Paket Umrah
-│   ├── haji-khusus.css                  # Halaman Haji Khusus
-│   ├── galeri.css                       # Galeri & Lightbox
-│   ├── daftar-agen.css                  # Direktori Agen
-│   └── admin.css                        # Panel Admin
+├── css/                           # Modular stylesheets
+│   ├── base.css                   # Global styles and navbar
+│   ├── main.css                   # Homepage styles
+│   ├── about.css                  # About page styles
+│   ├── artikel.css                # Article page styles
+│   ├── paket-umrah.css             # Umrah package styles
+│   ├── haji-khusus.css             # Hajj program styles
+│   ├── galeri.css                 # Gallery styles
+│   ├── daftar-agen.css             # Agent directory styles
+│   └── admin.css                  # Administrator dashboard styles
 │
-├── js/                                  # Client-side Scripts
-│   ├── app.js                           # Filter & Pencarian Agen
-│   └── galeri.js                        # Filter Kategori & Lightbox Galeri
+├── js/                            # Client-side JavaScript
+│   ├── app.js                     # Agent search functionality
+│   └── galeri.js                  # Gallery filtering and lightbox
 │
-├── pages/                               # Halaman Publik
-│   ├── about.html                       # Profil, Legalitas, & Kontak
-│   ├── paket-umrah.php                  # Paket Umrah Aktif
-│   ├── haji-khusus.html                 # Informasi Haji Khusus
-│   ├── artikel.php                      # Daftar Artikel Terbit
-│   ├── artikel-detail.php               # Detail Artikel
-│   ├── galeri.php                       # Galeri (Database/Fallback)
-│   ├── daftar-agen.html                 # Direktori Agen
-│   └── search.php                       # Hasil Pencarian Global
+├── pages/                         # Public website pages
+│   ├── about.php                  # Company profile
+│   ├── paket-umrah.php             # Umrah package listing
+│   ├── haji-khusus.php             # Special Hajj information
+│   ├── artikel.php                # Article listing
+│   ├── artikel-detail.php          # Article detail
+│   ├── galeri.php                 # Photo gallery
+│   ├── daftar-agen.php             # Official agent directory
+│   └── search.php                 # Search results
 │
-├── uploads/                             # Direktori Media Upload
-│   └── .htaccess                        # Pencegahan Eksekusi PHP di Folder Upload
+├── uploads/                       # Uploaded media files
+│   └── .htaccess                  # Restricts PHP execution
 │
-├── .gitignore                           # Konfigurasi pengecualian Git
-├── config.php                           # Konfigurasi Koneksi PDO & Fungsi Global
-├── database-hosting.sql                 # Skema Database & Data Awal
-└── index.php                            # Beranda Utama
-
+├── .gitignore                     # Git exclusion rules
+├── config.php                     # Database configuration
+├── database-hosting.sql           # Database schema and initial data
+└── index.php                      # Main homepage
 ```
 
 ---
 
-## ⚙️ Panduan Instalasi Lokal (MAMP)
+## 🗄 Database Structure
 
-### 1. Salin Proyek
+UmrahBISA uses MySQL to store website content and administrator information.
 
-Pindahkan folder `FinalProject` ke direktori *document root* MAMP Anda:
+The database consists of four tables:
 
-```text
-/Applications/MAMP/htdocs/FinalProject
+| Table | Description |
+|---|---|
+| `admin` | Stores administrator usernames and hashed passwords |
+| `paket` | Stores Umrah package information |
+| `artikel` | Stores article content and publication status |
+| `galeri` | Stores gallery titles and image references |
 
-```
+### Package Status
 
-Pastikan file beranda utama berada di:
+- `aktif`: Package is displayed on the public website.
+- `draft`: Package is stored but not publicly displayed.
 
-```text
-/Applications/MAMP/htdocs/FinalProject/index.php
+### Article Status
 
-```
+- `terbit`: Article is published and visible to visitors.
+- `draft`: Article is saved but not publicly displayed.
 
-### 2. Nyalakan Server
+**Important:** The current `database-hosting.sql` creates the `admin`, `paket`, and `artikel` tables. The `galeri` table must also be created for the gallery and its admin management features to work.
 
-Buka aplikasi **MAMP**, lalu klik **Start Servers** (pastikan Apache dan MySQL berjalan).
-
-### 3. Konfigurasi Database
-
-1. Akses **phpMyAdmin** melalui browser:
-`http://localhost:8888/phpMyAdmin/`
-2. Buat database baru dengan nama: `umrahbisa_db`
-3. Pilih database tersebut, buka tab **Import**, lalu unggah file `database-hosting.sql`.
-
-### 4. Buat Tabel Galeri Tambahan
-
-Jalankan query SQL berikut di phpMyAdmin untuk memastikan tabel galeri tersedia:
+Use the following SQL:
 
 ```sql
 CREATE TABLE IF NOT EXISTS galeri (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  judul VARCHAR(200) NOT NULL,
-  gambar VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    judul VARCHAR(200) NOT NULL,
+    gambar VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-
 ```
 
-### 5. Atur Koneksi Database
+---
 
-Sesuaikan konfigurasi pada berkas `config.php` dengan pengaturan standar MAMP Anda:
+## ⚙️ Local Installation
+
+### Requirements
+
+Before installing the project, make sure you have:
+
+- PHP 8.0 or newer.
+- MySQL or MariaDB.
+- Apache web server.
+- PHP PDO MySQL extension.
+- PHP Fileinfo extension.
+- A local development environment such as MAMP, XAMPP, or Laragon.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/USERNAME/REPOSITORY.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd FinalProject
+```
+
+Replace the repository URL with your actual GitHub repository.
+
+### 2. Move the Project
+
+For MAMP, move the project folder into:
+
+```text
+/Applications/MAMP/htdocs/FinalProject
+```
+
+For XAMPP, use:
+
+```text
+/Applications/XAMPP/htdocs/FinalProject
+```
+
+### 3. Start the Local Server
+
+Open MAMP or XAMPP and start Apache and MySQL.
+
+### 4. Create the Database
+
+Open phpMyAdmin:
+
+```text
+http://localhost:8888/phpMyAdmin/
+```
+
+Create a new database:
+
+```text
+umrahbisa_db
+```
+
+Import the `database-hosting.sql` file into the database.
+
+Then execute the SQL statement provided in the [Database Structure](#-database-structure) section to create the `galeri` table.
+
+### 5. Configure Database Connection
+
+Create or configure `config.php` in the project root directory.
+
+For a typical MAMP setup:
 
 ```php
 <?php
+
 $pdo = new PDO(
     'mysql:host=localhost;port=8889;dbname=umrahbisa_db;charset=utf8mb4',
     'root',
     'root',
     [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
     ]
 );
 
 const WA = '628159888154';
 
+// Add the remaining helper functions
+// from your project config.php.
 ```
 
-*(Catatan: Port default MAMP adalah `8888` untuk web dan `8889` untuk MySQL).*
+Adjust the database host, port, username, and password according to your local environment.
 
-### 6. Akses Aplikasi
+### 6. Access the Website
 
-| Akses | URL |
-| --- | --- |
-| **Website Publik** | `http://localhost:8888/FinalProject/` |
-| **Panel Admin** | `http://localhost:8888/FinalProject/admin/login.php` |
+| Application | URL |
+|---|---|
+| Public Website | `http://localhost:8888/FinalProject/` |
+| Admin Login | `http://localhost:8888/FinalProject/admin/login.php` |
 
----
+For XAMPP, the default URL is generally:
 
-## 🔍 Pencarian Global
-
-Pencarian global terintegrasi pada *navbar* seluruh halaman publik dengan mencakup:
-
-* Paket umrah berstatus `aktif`
-* Artikel berstatus `terbit`
-* Konten teks pada halaman About, Haji Khusus, Daftar Agen, Galeri, Beranda, FAQ, dan Kontak.
+```text
+http://localhost/FinalProject/
+```
 
 ---
 
-## 🔒 Keamanan & Deployment
+## 🔐 Admin Dashboard
 
-* **Kredensial Sensitif:** Jangan pernah mengunggah berkas `config.php` yang berisi informasi produksi ke repository publik.
-* **Izin Direktori:** Pastikan direktori `uploads/` memiliki hak akses tulis (*write permission*) bagi server, dengan tetap mempertahankan berkas `.htaccess` di dalamnya.
-* **Konfigurasi Produksi:** Ganti *placeholder* sandi database sesuai dengan lingkungan server hosting Anda.
-* **Koneksi Internet:** Karena beberapa aset grafis dan kerangka Bootstrap dimuat via CDN, pastikan server terhubung ke internet.
+The administrator dashboard is accessible through:
+
+```text
+/admin/login.php
+```
+
+When the database does not contain an administrator account, the login page automatically provides an initial account registration form.
+
+After the first account is created, subsequent access requires the registered credentials.
+
+### Content Management Workflow
+
+```text
+Administrator Login
+        |
+        v
+   Admin Dashboard
+        |
+        v
+  Select Content Type
+        |
+   +----+----+
+   |    |    |
+ Paket Artikel Galeri
+   |    |    |
+   +----+----+
+        |
+        v
+  Create / Update / Delete
+        |
+        v
+    MySQL Database
+        |
+        v
+  Public Website Updated
+```
+
+---
+
+## 🔍 Search Functionality
+
+UmrahBISA includes a global search feature accessible through the website navigation bar.
+
+Visitors can search for:
+
+- Active Umrah packages.
+- Published articles.
+- Website page content.
+
+The search implementation uses PHP and MySQL queries to retrieve matching package and article records.
+
+---
+
+## 🔒 Security
+
+Several security practices are implemented throughout the project:
+
+| Security Feature | Implementation |
+|---|---|
+| Password Protection | PHP password hashing |
+| Database Security | PDO prepared statements |
+| Session Management | Session regeneration after login |
+| CSRF Protection | Session-based CSRF tokens for admin data operations |
+| File Upload Validation | MIME type and file size validation |
+| Upload Directory Protection | `.htaccess` blocks PHP execution |
+| Git Protection | Sensitive configuration and upload files excluded through `.gitignore` |
+
+### Important Security Notes
+
+**1. Protect Database Credentials**
+
+Never commit production database credentials to a public repository.
+
+The following files are excluded by the current `.gitignore`:
+
+```gitignore
+config.php
+database-hosting.sql
+uploads
+```
+
+**2. Protect the Upload Directory**
+
+Keep the `.htaccess` file inside `uploads/` to prevent PHP script execution.
+
+**3. Use Strong Administrator Credentials**
+
+Use a unique username and a strong password when creating the initial administrator account.
+
+**4. Production Configuration**
+
+Use separate database credentials for development and production environments.
+
+---
+
+## 🌐 Deployment
+
+To deploy UmrahBISA to a hosting provider:
+
+1. Upload the project files to the hosting directory.
+2. Create a MySQL database through the hosting control panel.
+3. Import the database schema and initial data.
+4. Create the missing `galeri` table if necessary.
+5. Configure the production database connection in `config.php`.
+6. Ensure the `uploads/` directory has the required write permissions.
+7. Keep the `uploads/.htaccess` protection file.
+8. Verify the public website and administrator dashboard.
+
+**Note:** The `config.php` and `database-hosting.sql` files are excluded from Git tracking. They must be configured or supplied separately during deployment.
 
 ---
 
 ## 🐛 Troubleshooting
 
-| Masalah | Solusi |
-| --- | --- |
-| **Error `Not Found` di MAMP** | Pastikan direktori file sudah tepat di `/Applications/MAMP/htdocs/FinalProject/index.php`. |
-| **Gagal Koneksi Database** | Periksa kembali nama database, *username*, *password*, serta port MySQL (`8889` untuk MAMP). |
-| **Error Tabel Galeri Tidak Ditemukan** | Jalankan perintah SQL `CREATE TABLE galeri` pada langkah instalasi nomor 4. |
-| **Unggah Gambar Gagal** | Periksa izin tulis pada folder `uploads/` dan pastikan ukuran berkas tidak melebihi 2 MB. |
+| Problem | Possible Solution |
+|---|---|
+| Database Connection Failed | Check database credentials, hostname, and MySQL port. |
+| Page Not Found | Verify the project directory and requested PHP filename. |
+| Gallery Table Not Found | Create the `galeri` table using the SQL provided above. |
+| Admin Login Failed | Verify administrator credentials and database records. |
+| Image Upload Failed | Check folder permissions, image format, and the 2 MB upload limit. |
+| Bootstrap Styling Missing | Check internet connectivity because Bootstrap CSS is loaded through a CDN. |
+| Images Not Displayed | Verify image paths and uploaded media filenames. |
 
 ---
 
 <div align="center">
-  <sub>Dibuat dengan ❤️ untuk kemudahan perjalanan ibadah jemaah.</sub>
+
+**Developed with ❤️ for PT. Alzam Mandiri Wisata**
+
+*Making Umrah information more accessible, informative, and manageable.*
+
 </div>
