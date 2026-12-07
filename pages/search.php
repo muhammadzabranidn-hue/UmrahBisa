@@ -14,21 +14,21 @@ if ($q !== '') {
     $paket = $pdo->prepare("SELECT id, nama, kategori, deskripsi, fasilitas FROM paket WHERE status='aktif' AND (nama LIKE ? OR kategori LIKE ? OR deskripsi LIKE ? OR fasilitas LIKE ?)");
     $paket->execute([$kata, $kata, $kata, $kata]);
     foreach ($paket->fetchAll() as $p) {
-        tambahHasil($hasil, 'Paket Umrah', $p['nama'], $p['deskripsi'] ?: ($p['kategori'] ?: 'Paket umrah aktif'), 'paket-umrah.php#paket-' . (int)$p['id']);
+        tambahHasil($hasil, 'Paket Umrah', $p['nama'], $p['deskripsi'] ?: ($p['kategori'] ?: 'Paket umrah aktif'), 'paket-umrah#paket-' . (int)$p['id']);
     }
 
     $artikel = $pdo->prepare("SELECT id, judul, kategori, isi FROM artikel WHERE status='terbit' AND (judul LIKE ? OR kategori LIKE ? OR isi LIKE ?)");
     $artikel->execute([$kata, $kata, $kata]);
     foreach ($artikel->fetchAll() as $a) {
-        tambahHasil($hasil, 'Artikel', $a['judul'], $a['isi'], 'artikel-detail.php?id=' . (int)$a['id']);
+        tambahHasil($hasil, 'Artikel', $a['judul'], $a['isi'], 'artikel-detail?id=' . (int)$a['id']);
     }
 
     $halaman = [
-        ['Tentang UmrahBISA', 'about.html', 'about.html'],
-        ['Haji Khusus', 'haji-khusus.html', 'haji-khusus.html'],
-        ['Daftar Agen', 'daftar-agen.html', 'daftar-agen.html'],
-        ['Galeri Kegiatan', 'galeri.php', 'galeri.php'],
-        ['Beranda, FAQ, dan Kontak', '../index.php', '../index.php'],
+        ['Tentang UmrahBISA', 'about.php', 'about'],
+        ['Haji Khusus', 'haji-khusus.php', 'haji-khusus'],
+        ['Daftar Agen', 'daftar-agen.php', 'daftar-agen'],
+        ['Galeri Kegiatan', 'galeri.php', 'galeri'],
+        ['Beranda, FAQ, dan Kontak', '../index.php', '../'],
     ];
     foreach ($halaman as [$judul, $file, $url]) {
         $isi = @file_get_contents(__DIR__ . '/' . $file);
@@ -66,18 +66,18 @@ function cuplikan($teks, $q) {
 <body>
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
-        <a href="../index.php" class="navbar-brand fw-bold fs-4"><img src="../assets/img/LogoUmrahBisa.png" alt="UmrahBISA - Semua BISA Umrah" id="logo"></a>
+        <a href="../" class="navbar-brand fw-bold fs-4"><img src="../assets/img/LogoUmrahBisa.png" alt="UmrahBISA - Semua BISA Umrah" id="logo"></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
-                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="paket-umrah.php">Paket Umrah</a></li>
-                <li class="nav-item"><a class="nav-link" href="haji-khusus.html">Haji Khusus</a></li>
-                <li class="nav-item"><a class="nav-link" href="artikel.php">Artikel</a></li>
-                <li class="nav-item"><a class="nav-link" href="daftar-agen.html">Daftar Agen</a></li>
-                <li class="nav-item"><a class="nav-link" href="galeri.php">Galeri</a></li>
+                <li class="nav-item"><a class="nav-link" href="about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="paket-umrah">Paket Umrah</a></li>
+                <li class="nav-item"><a class="nav-link" href="haji-khusus">Haji Khusus</a></li>
+                <li class="nav-item"><a class="nav-link" href="artikel">Artikel</a></li>
+                <li class="nav-item"><a class="nav-link" href="daftar-agen">Daftar Agen</a></li>
+                <li class="nav-item"><a class="nav-link" href="galeri">Galeri</a></li>
             </ul>
-            <form class="site-search" action="search.php" method="get" role="search">
+            <form class="site-search" action="search" method="get" role="search">
                 <label class="visually-hidden" for="site-search">Cari di website</label>
                 <input id="site-search" name="q" type="search" value="<?= e($q) ?>" placeholder="Cari di website" required>
                 <button type="submit">Cari</button>
@@ -89,7 +89,7 @@ function cuplikan($teks, $q) {
     <div class="container" style="max-width: 900px">
         <span class="section-label">Pencarian</span>
         <h1 class="section-title">Temukan informasi yang Anda butuhkan</h1>
-        <form class="search-page-form" action="search.php" method="get" role="search">
+        <form class="search-page-form" action="search" method="get" role="search">
             <label class="visually-hidden" for="search-query">Kata kunci</label>
             <input id="search-query" name="q" type="search" value="<?= e($q) ?>" placeholder="Contoh: paket, visa, agen, harga" required autofocus>
             <button class="btn btn-umrah" type="submit">Cari</button>
