@@ -49,15 +49,15 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
 
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
-                <li class="nav-item"><a class="nav-link" href="pages/about.html">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/paket-umrah.php">Paket Umrah</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/haji-khusus.html">Haji Khusus</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/artikel.php">Artikel</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/daftar-agen.html">Daftar Agen</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/galeri.php">Galeri</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/paket-umrah">Paket Umrah</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/haji-khusus">Haji Khusus</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/artikel">Artikel</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/daftar-agen">Daftar Agen</a></li>
+                <li class="nav-item"><a class="nav-link" href="pages/galeri">Galeri</a></li>
             </ul>
 
-            <form class="site-search" action="pages/search.php" method="get" role="search">
+            <form class="site-search" action="pages/search" method="get" role="search">
                 <label class="visually-hidden" for="site-search">Cari di website</label>
                 <input id="site-search" name="q" type="search" placeholder="Cari" required>
                 <button type="submit">Cari</button>
@@ -175,7 +175,7 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
             </div>
             <?php endforeach; ?>
         </div>
-         <div class="text-center mt-5"><a href="pages/paket-umrah.php" class="btn btn-umrah">Lihat semua paket umrah</a></div>
+         <div class="text-center mt-5"><a href="pages/paket-umrah" class="btn btn-umrah">Lihat semua paket umrah</a></div>
     </div>
 </section>
 
@@ -190,7 +190,7 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
         <div class="row g-4">
             <?php foreach ($artikelBaru as $a) echo kartuArtikel($a, 'uploads/', 'pages/'); ?>
         </div>
-        <div class="text-center mt-5"><a href="pages/artikel.php" class="btn btn-umrah">Lihat semua artikel</a></div>
+        <div class="text-center mt-5"><a href="pages/artikel" class="btn btn-umrah">Lihat semua artikel</a></div>
     </div>
 </section>
 <?php endif; ?>
