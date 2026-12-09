@@ -49,15 +49,15 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
 
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
-                <li class="nav-item"><a class="nav-link" href="pages/about">About</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/paket-umrah">Paket Umrah</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/haji-khusus">Haji Khusus</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/artikel">Artikel</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/daftar-agen">Daftar Agen</a></li>
-                <li class="nav-item"><a class="nav-link" href="pages/galeri">Galeri</a></li>
+                <li class="nav-item"><a class="nav-link" href="about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="paket-umrah">Paket Umrah</a></li>
+                <li class="nav-item"><a class="nav-link" href="haji-khusus">Haji Khusus</a></li>
+                <li class="nav-item"><a class="nav-link" href="artikel">Artikel</a></li>
+                <li class="nav-item"><a class="nav-link" href="daftar-agen">Daftar Agen</a></li>
+                <li class="nav-item"><a class="nav-link" href="galeri">Galeri</a></li>
             </ul>
 
-            <form class="site-search" action="pages/search" method="get" role="search">
+            <form class="site-search" action="search" method="get" role="search">
                 <label class="visually-hidden" for="site-search">Cari di website</label>
                 <input id="site-search" name="q" type="search" placeholder="Cari" required>
                 <button type="submit">Cari</button>
@@ -111,7 +111,7 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
 
             <div class="col-lg-5">
                 <!-- Ganti dengan foto asli -->
-                <img class="about-img img-placeholder" alt="Jamaah Umrah BISA di perjalanan umrah plus Turki" loading="lazy" src="https://umrahbisa.com/wp-content/uploads/2025/01/425432904_10233139289847131_2098466153047825378_n-1024x765.jpg">
+                <img class="about-img img-placeholder" alt="Jamaah Umrah BISA di perjalanan umrah plus Turki" loading="lazy" src="assets/img/turki.jpg">
             </div>
 
             <div class="col-lg-7">
@@ -175,7 +175,7 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
             </div>
             <?php endforeach; ?>
         </div>
-         <div class="text-center mt-5"><a href="pages/paket-umrah" class="btn btn-umrah">Lihat semua paket umrah</a></div>
+         <div class="text-center mt-5"><a href="paket-umrah" class="btn btn-umrah">Lihat semua paket umrah</a></div>
     </div>
 </section>
 
@@ -188,9 +188,9 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
             <h2 class="section-title mx-auto">Informasi dan tips seputar umrah</h2>
         </div>
         <div class="row g-4">
-            <?php foreach ($artikelBaru as $a) echo kartuArtikel($a, 'uploads/', 'pages/'); ?>
+            <?php foreach ($artikelBaru as $a) echo kartuArtikel($a, 'uploads/', ''); ?>
         </div>
-        <div class="text-center mt-5"><a href="pages/artikel" class="btn btn-umrah">Lihat semua artikel</a></div>
+        <div class="text-center mt-5"><a href="artikel" class="btn btn-umrah">Lihat semua artikel</a></div>
     </div>
 </section>
 <?php endif; ?>
@@ -313,11 +313,17 @@ $artikelBaru = $pdo->query("SELECT id,judul,kategori,tanggal,gambar,LEFT(isi,120
                     <ul class="contact-list">
                         <li>
                             <span>WhatsApp</span>
-                            <a href="https://wa.me/628159888154" target="_blank" rel="noopener">+62 815-988-8154</a>
+                            <a href="https://wa.me/08159888154" target="_blank" rel="noopener">+62 8159888154 (Kak Afifah)</a>
                         </li>
+                        
+                        <li>
+                            <span>WhatsApp</span>
+                            <a href="https://wa.me/08151678154" target="_blank" rel="noopener">+62 8151678154 (Kak Islah)</a>
+                        </li>
+                        
                         <li>
                             <span>Email</span>
-                            <a href="mailto:info@umrahbisa.com">info@umrahbisa.com</a>
+                            <a href="mailto:alzam@bisa.id">alzam@bisa.id</a>
                         </li>
                         <li>
                             <span>Alamat</span>
