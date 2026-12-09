@@ -94,7 +94,7 @@
                 <figure class="hk-brosur">
                     <!-- Sementara memakai gambar dari hajibisa.com. Disarankan unduh lalu simpan di
                          assets/img/brosur-haji-khusus.png dan ganti src menjadi ../assets/img/brosur-haji-khusus.png -->
-                    <img src="../assets/img/haji-khusus.png"
+                    <img src="https://hajibisa.com/wp-content/uploads/2026/04/Copy-of-BROSUR-HAJI-A4-PREMIUM-Instagram-Post-45.png"
                          alt="Brosur Paket Haji Khusus UmrahBISA" loading="lazy">
                 </figure>
             </div>
