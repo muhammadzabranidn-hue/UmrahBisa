@@ -521,7 +521,7 @@
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <a href="https://umrahbisa.com/daftaragenumrahbisa/" class="btn btn-umrah btn-lg-custom" target="_blank" rel="noopener">
+                    <a href="jadi-agen" class="btn btn-umrah btn-lg-custom">
                         Daftar Jadi Agen
                     </a>
                 </div>

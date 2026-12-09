@@ -179,7 +179,7 @@
 
             <div class="col-lg-6">
                 <figure class="doc-card doc-card-portrait">
-                    <img src="https://umrahbisa.com/wp-content/uploads/2025/01/Sertifikat-PT-Alzam-Mandiri-Wisata-scaled-e1736392457855-760x1024.jpg" alt="Sertifikat PT. Alzam Mandiri Wisata" loading="lazy">
+                    <img src="../assets/img/Sertifikat.jpg" alt="Sertifikat PT. Alzam Mandiri Wisata" loading="lazy">
                 </figure>
             </div>
 
@@ -188,13 +188,13 @@
         <div class="row g-4 mt-4">
             <div class="col-md-6">
                 <figure class="doc-card h-100">
-                    <img src="https://umrahbisa.com/wp-content/uploads/2025/01/Siskopatuh-1024x518.png" alt="Terdaftar di Siskopatuh Kemenag" loading="lazy">
+                    <img src="../assets/img/Siskopatuh.png" alt="Terdaftar di Siskopatuh Kemenag" loading="lazy">
                     <figcaption>Terdaftar resmi di Siskopatuh Kemenag</figcaption>
                 </figure>
             </div>
             <div class="col-md-6">
                 <figure class="doc-card h-100">
-                    <img src="https://umrahbisa.com/wp-content/uploads/2025/02/Ijin-PIHK-alzam-1024x594.png" alt="Ijin PIHK PT. Alzam Mandiri Wisata" loading="lazy">
+                    <img src="../assets/img/IjinPIHK.png" alt="Ijin PIHK PT. Alzam Mandiri Wisata" loading="lazy">
                     <figcaption>Ijin PIHK PT. Alzam Mandiri Wisata</figcaption>
                 </figure>
             </div>
