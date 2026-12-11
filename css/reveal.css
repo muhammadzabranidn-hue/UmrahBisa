@@ -1,0 +1,57 @@
+/* =====================================================
+   ANIMASI MUNCUL SAAT SCROLL  (css/reveal.css + js/reveal.js)
+
+   Cara kerja singkat:
+   1. Skrip kecil di <head> memberi class "reveal-on" pada <html>
+      HANYA jika layar desktop (>= 992px), browser mendukung
+      IntersectionObserver, dan pengunjung tidak mematikan animasi.
+   2. Selama "reveal-on" aktif, elemen pada daftar di bawah disembunyikan
+      (transparan + sedikit turun).
+   3. js/reveal.js menambahkan "rv-in" saat elemen masuk layar, sehingga
+      CSS memunculkannya dengan transisi halus (satu per satu).
+   4. Setelah selesai, "rv-done" ditambahkan dan SEMUA gaya di file ini
+      lepas dari elemen, jadi efek hover kartu kembali normal.
+
+   Agar tetap mulus:
+   - Yang dianimasikan hanya opacity dan translate (diurus GPU, tidak
+     memicu penghitungan ulang tata letak).
+   - Memakai properti "translate" (bukan "transform") supaya tidak bentrok
+     dengan transform milik kartu (hover naik, kartu unggulan, dll).
+   - Hanya aktif di desktop. HP/tablet melihat halaman normal tanpa animasi.
+
+   PENTING: daftar selector di bawah harus SAMA dengan SELECTOR di js/reveal.js.
+   ===================================================== */
+
+   @media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+
+    /* 1) Keadaan awal: tersembunyi. :where() membuat spesifisitas rendah
+          sehingga tidak mengganggu CSS komponen lain. */
+    html.reveal-on :where(
+        .hero-title, .hero-desc, .hero-text > .btn, .package-card,
+        .page-breadcrumb, .page-title,
+        .section-label:not(.section-label-light), .section-title, .section-desc,
+        .stat-item,
+        .umrah-card, .artikel-card, .accordion-item, .contact-box,
+        .service-card, .doc-card, .legal-card,
+        .agent-card,
+        .hk-promo, .hk-prose, .hk-benefit, .hk-paket, .hk-syarat li, .hk-timeline li, .hk-catatan,
+        .step-card, .step-closing, .guide-heading, .guide-card,
+        .brochure-card, .paket-meta, .paket-fasilitas, .brochure-actions,
+        .galeri-item,
+        .search-page-form, .search-result,
+        .artikel-cover, .artikel-content
+    ):not(.rv-done) {
+        opacity: 0;
+        translate: 0 20px;
+        transition:
+            opacity .55s cubic-bezier(.22, .61, .36, 1),
+            translate .55s cubic-bezier(.22, .61, .36, 1);
+        transition-delay: var(--rv-delay, 0ms);
+    }
+
+    /* 2) Keadaan akhir: muncul. Spesifisitas lebih tinggi dari aturan di atas. */
+    html.reveal-on .rv-in:not(.rv-done) {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
